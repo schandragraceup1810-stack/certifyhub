@@ -1,0 +1,27 @@
+<div class="container">
+  <h1>Events</h1>
+
+  <form class="card" (ngSubmit)="create()" #f="ngForm">
+    <h3>New event</h3>
+    <input name="title" placeholder="Event title" [(ngModel)]="title" required />
+    <textarea name="description" placeholder="Description (optional)" rows="2" [(ngModel)]="description"></textarea>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button type="submit" [disabled]="f.invalid">Create event</button>
+  </form>
+
+  @for (event of events(); track event.id) {
+    <div class="card row" style="justify-content: space-between;">
+      <div>
+        <strong><a [routerLink]="['/events', event.id]">{{ event.title }}</a></strong>
+        <p class="muted">{{ event.description || 'No description' }}</p>
+      </div>
+      @if (auth.isAdmin()) {
+        <button class="danger" (click)="remove(event.id)">Delete</button>
+      }
+    </div>
+  } @empty {
+    <p class="muted">No events yet — create one above.</p>
+  }
+</div>

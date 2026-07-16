@@ -1,0 +1,27 @@
+<div class="container" style="max-width: 420px;">
+  <h1>Verify a certificate</h1>
+  <p class="muted">No account needed — enter the certificate code to view or download it.</p>
+
+  <div class="card row">
+    <input placeholder="e.g. 33114483" [(ngModel)]="code" name="code" (keyup.enter)="lookup()" />
+    <button (click)="lookup()">Look up</button>
+  </div>
+
+  @if (notFound()) {
+    <p class="error">No certificate found for that code.</p>
+  }
+
+  @if (result(); as r) {
+    <div class="card">
+      <h3>{{ r.name }}</h3>
+      @if (r.expired) {
+        <span class="badge expired">This download link has expired</span>
+      } @else if (r.ready) {
+        <span class="badge ready">Ready</span>
+        <p><a [href]="downloadUrl()" target="_blank"><button>Download PDF</button></a></p>
+      } @else {
+        <span class="badge pending">Not generated yet</span>
+      }
+    </div>
+  }
+</div>

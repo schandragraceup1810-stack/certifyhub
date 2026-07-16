@@ -1,0 +1,59 @@
+<div class="container">
+  @if (event(); as e) {
+    <h1>{{ e.title }}</h1>
+    <p class="muted">{{ e.description }}</p>
+  }
+
+  <div class="card">
+    <h3>Add participants</h3>
+    <p class="muted">One per line: <code>Name, email&#64;example.com</code></p>
+    <textarea rows="4" [(ngModel)]="bulkText" placeholder="Asha Menon, asha&#64;example.com&#10;Ravi Kumar, ravi&#64;example.com"></textarea>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button (click)="addBulk()">Add participants</button>
+  </div>
+
+  <div class="card">
+    <div class="row" style="justify-content: space-between;">
+      <h3>Participants ({{ participants().length }})</h3>
+      <button (click)="generate()" [disabled]="!participants().length || job()?.status === 'processing'">
+        Generate certificates
+      </button>
+    </div>
+
+    @if (job(); as j) {
+      <div class="progress"><div class="progress-bar" [style.width.%]="progressPercent()"></div></div>
+      <p class="muted">{{ j.completed }} / {{ j.total }} — {{ j.status }}</p>
+    }
+
+    <table>
+      <thead>
+        <tr><th>Name</th><th>Email</th><th>Code</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody>
+        @for (p of participants(); track p.id) {
+          <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.email }}</td>
+            <td><code>{{ p.code }}</code></td>
+            <td>
+              @if (p.isExpired) {
+                <span class="badge expired">Expired</span>
+              } @else if (p.certificateGeneratedAt) {
+                <span class="badge ready">Ready</span>
+              } @else {
+                <span class="badge pending">Pending</span>
+              }
+            </td>
+            <td>
+              @if (p.certificateGeneratedAt && !p.isExpired) {
+                <a [href]="downloadUrl(p.code)" target="_blank">Download</a>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="container" style="max-width: 380px;">
+  <h1>Create an account</h1>
+  <form class="card" (ngSubmit)="submit()" #f="ngForm">
+    <input type="email" name="email" placeholder="Email" [(ngModel)]="email" required />
+    <input type="password" name="password" placeholder="Password (min 6 chars)" minlength="6" [(ngModel)]="password" required />
+    <select name="role" [(ngModel)]="role">
+      <option value="STAFF">Staff</option>
+      <option value="ADMIN">Admin</option>
+    </select>
+    <p class="muted">Demo simplification: role is self-selected here. A real system would invite admins rather than let anyone self-assign the role.</p>
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button type="submit" [disabled]="f.invalid || loading()">
+      {{ loading() ? 'Creating…' : 'Create account' }}
+    </button>
+  </form>
+  <p class="muted">Already have an account? <a routerLink="/login">Log in</a></p>
+</div>

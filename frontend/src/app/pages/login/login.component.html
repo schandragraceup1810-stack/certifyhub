@@ -1,0 +1,14 @@
+<div class="container" style="max-width: 380px;">
+  <h1>Log in</h1>
+  <form class="card" (ngSubmit)="submit()" #f="ngForm">
+    <input type="email" name="email" placeholder="Email" [(ngModel)]="email" required />
+    <input type="password" name="password" placeholder="Password" [(ngModel)]="password" required />
+    @if (error()) {
+      <p class="error">{{ error() }}</p>
+    }
+    <button type="submit" [disabled]="f.invalid || loading()">
+      {{ loading() ? 'Logging in…' : 'Log in' }}
+    </button>
+  </form>
+  <p class="muted">No account? <a routerLink="/register">Register</a></p>
+</div>

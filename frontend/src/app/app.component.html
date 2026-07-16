@@ -1,0 +1,14 @@
+<header class="row" style="justify-content: space-between; padding: 1rem 1.5rem; border-bottom: 1px solid var(--border);">
+  <strong>🎓 CertifyHub</strong>
+  <nav class="row">
+    <a routerLink="/verify">Verify a certificate</a>
+    @if (auth.user()) {
+      <span class="muted">{{ auth.user()?.email }} ({{ auth.user()?.role }})</span>
+      <button class="secondary" (click)="logout()">Log out</button>
+    } @else {
+      <a routerLink="/login">Log in</a>
+    }
+  </nav>
+</header>
+
+<router-outlet />
